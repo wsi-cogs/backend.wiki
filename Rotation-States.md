@@ -39,3 +39,13 @@ When the Graduate Office finalises project assignments:
 The rotation's state does not change further beyond this point.
 
 (After this, the state changes happen at the level of individual projects rather than for the whole rotation, e.g. `Project.uploaded` and `Project.grace_passed` – see [[State Machine]] for details.)
+
+There is an additional state, used for the initial automatically-created dummy rotation:
+
+- `student_viewable = False`
+- `student_choosable = False`
+- `student_uploadable = False`
+- `can_finalise = False`
+- `read_only = True`
+
+The state of this rotation never changes, and the combination of `read_only` and not `student_viewable` triggers special handling in the frontend to prompt the Graduate Office to create a new rotation.
