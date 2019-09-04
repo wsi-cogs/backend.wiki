@@ -1,6 +1,6 @@
 You can think of the CoGS application as a kind of state machine, where each rotation goes through the following series of state transitions from being created to being completed.
 
-NB: this depiction of the state machine is correct as of commit [`12f814b`](https://github.com/wsi-cogs/backend/commit/12f814b9af8be44f64fdf6ba969c7cf58161fcc7).
+NB: this depiction of the state machine is correct as of commit [`12f814b`](https://github.com/wsi-cogs/backend/commit/12f814b9af8be44f64fdf6ba969c7cf58161fcc7) (there have been some significant changes since then; refer to the source for details).
 
 ## API call: [users.create]
 
