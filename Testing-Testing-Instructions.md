@@ -17,28 +17,6 @@ This will ensure that auth is bypassed and routed to a dummy auth (`auth/pagesmi
 
 * Initiating the COGS backend server should add several dummy users. Relevant File: `/db/interface.py` 
 
-
-
-# Simulating the state of a rotation
-
-The COGS application can be thought of a [state machine](State-Machine) where each rotation goes through a series of state transitions from creation to completed.  To simulate a particular state of rotation,  toggle the following flags: 
-
-
-`Project_Group' Table:
-
-- `student_viewable` – whether students are allowed to view the projects in the rotation
-- `student_choosable` – whether students are allowed to submit votes for their preferred projects for the rotation
-- `student_uploadable` – whether students are allowed to upload reports for their project in this rotation
-- `can_finalise` – whether the Graduate Office can finalise the assignment of projects to students
-- `read_only` – whether supervisors/the Graduate Office are allowed to create/delete projects or pre-assign students to projects
-
-`Project` Table:
-
-- `uploaded`
-- `grace_passed`
-
-To decide which combination of flags simulate which rotation, refer to [state machine](State-Machine).
-
 # Simulating a Role
 
 There are four possible user roles to test for: student, grad_office, supervisor and cogs_member. To change the role of the logged-in user, either manually edit the role of the first user (default dummy user) in the `User` table. However, it is more convenient to have four dummy users, one for each role, and change the `get_user_from_request` method in `auth/pagesmith_dummy.py` to return the user with the relevant role.
@@ -60,6 +38,28 @@ Relevant Lines:
             user = self._cogs_db.get_user_by_id(2) # Change to id of  dummy user with relevant role to be tested
         return user
 ```
+
+# Simulating the state of a rotation
+
+The COGS application can be thought of a [state machine](State-Machine) where each rotation goes through a series of state transitions from creation to completed.  To simulate a particular state of rotation,  toggle the following flags: 
+
+
+`Project_Group' Table:
+
+- `student_viewable` – whether students are allowed to view the projects in the rotation
+- `student_choosable` – whether students are allowed to submit votes for their preferred projects for the rotation
+- `student_uploadable` – whether students are allowed to upload reports for their project in this rotation
+- `can_finalise` – whether the Graduate Office can finalise the assignment of projects to students
+- `read_only` – whether supervisors/the Graduate Office are allowed to create/delete projects or pre-assign students to projects
+
+`Project` Table:
+
+- `uploaded`
+- `grace_passed`
+
+To decide which combination of flags simulate which rotation, refer to [state machine](State-Machine).
+
+
 # Simulating File Upload
 
 To test the project upload function on your local machine, ensure that the configured relevant directory has the relevant permissions. One can change the upload directory by modifying the following lines in `config.yaml`:
