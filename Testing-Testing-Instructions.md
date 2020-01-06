@@ -37,7 +37,8 @@ The COGS application can be thought of a [state machine](State-Machine) where ea
 - `uploaded`
 - `grace_passed`
 
- 
+To decide which combination of flags simulate which rotation, refer to [state machine](State-Machine).
+
 # Simulating a Role
 
 There are four possible user roles to test for: student, grad_office, supervisor and cogs_member. To change the role of the logged-in user, either manually edit the role of the first user (default dummy user) in the `User` table. However, it is more convenient to have four dummy users, one for each role, and change the `get_user_from_request` method in `auth/pagesmith_dummy.py` to return the user with the relevant role.
