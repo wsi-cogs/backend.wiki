@@ -66,3 +66,13 @@ To test the project upload function on your local machine, ensure that the confi
 ```
 upload_directory: /Users/pa11/cogs/uploads
 ```
+
+When the app's running from the development configuration, there should be checkboxes next to the dates for each rotation on the homepage, so you can change some of the state without going into the database 
+
+# Testing Schedule Jobs on Development Instance with Docker
+
+There are two other things available to help with testing:  
+
+* libfaketime is installed in the development Docker container, so you can do things like make the backend think the date has changed by 24 hours 
+* Secondly, you can set the "email_address" cookie to any user's email address to log in as that user (again, only in the development configuration!).
+
